@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basema Alsaeed — Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose: #e6d3ca;
+    --rose-soft: #efe0d9;
+    --maroon: #5c2a26;
+    --maroon-deep: #401d1a;
+    --accent: #b9776a;
+    --accent-light: #d9a597;
+    --ink: #4a3a37;
+    --cream: #fbf7f4;
+    --white: #ffffff;
+    --line: rgba(92,42,38,0.14);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html,body{
+    height:100%;
+    font-family:'Poppins', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    overflow:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  .app{
+    display:flex;
+    height:100vh;
+    width:100vw;
+  }
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{
+    width:320px;
+    min-width:320px;
+    background:var(--rose);
+    padding:40px 32px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+    position:relative;
+  }
+
+  .monogram{
+    width:96px;
+    height:96px;
+    border-radius:50%;
+    background:var(--white);
+    border:2px solid var(--accent-light);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    font-size:2.1rem;
+    color:var(--maroon);
+    box-shadow:0 6px 18px rgba(92,42,38,0.12);
+    animation: pop-in 0.6s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+
+  @keyframes pop-in{
+    from{opacity:0; transform:scale(0.7);}
+    to{opacity:1; transform:scale(1);}
+  }
+
+  .name-block h1{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.5rem;
+    color:var(--maroon-deep);
+    letter-spacing:0.04em;
+    line-height:1.25;
+  }
+  .name-block p{
+    margin-top:6px;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:500;
+  }
+
+  .side-section{
+    border-top:1px solid var(--line);
+    padding-top:20px;
+  }
+  .side-section h2{
+    font-size:0.68rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--maroon);
+    font-weight:600;
+    margin-bottom:12px;
+  }
+
+  .contact-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:0.82rem;
+    color:var(--ink);
+    margin-bottom:9px;
+    word-break:break-word;
+  }
+  .contact-item .ic{
+    width:16px;
+    flex-shrink:0;
+    color:var(--maroon);
+  }
+
+  .skill-pill{
+    display:inline-block;
+    background:var(--rose-soft);
+    border:1px solid var(--line);
+    color:var(--maroon-deep);
+    font-size:0.72rem;
+    padding:5px 12px;
+    border-radius:20px;
+    margin:0 6px 8px 0;
+  }
+
+  .strength-list{
+    list-style:none;
+    font-size:0.8rem;
+    line-height:1.7;
+  }
+  .strength-list li{
+    position:relative;
+    padding-left:16px;
+  }
+  .strength-list li::before{
+    content:'';
+    position:absolute;
+    left:0;
+    top:9px;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+
+  .edu-item{
+    margin-bottom:14px;
+  }
+  .edu-item .deg{
+    font-size:0.84rem;
+    font-weight:600;
+    color:var(--maroon-deep);
+  }
+  .edu-item .meta{
+    font-size:0.74rem;
+    color:var(--ink);
+    opacity:0.75;
+    margin-top:2px;
+    line-height:1.5;
+  }
+
+  /* ---------- CHAT PANEL ---------- */
+  .chat-panel{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    background:var(--white);
+    min-width:0;
+  }
+
+  .chat-header{
+    padding:26px 40px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .chat-header .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:#7fbf7f;
+    box-shadow:0 0 0 3px rgba(127,191,127,0.2);
+  }
+  .chat-header h2{
+    font-family:'Playfair Display', serif;
+    font-size:1.05rem;
+    color:var(--maroon-deep);
+    font-weight:600;
+  }
+  .chat-header span{
+    display:block;
+    font-size:0.74rem;
+    color:var(--ink);
+    opacity:0.65;
+    margin-top:2px;
+  }
+
+  .chat-log{
+    flex:1;
+    overflow-y:auto;
+    padding:32px 40px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .msg{
+    max-width:72%;
+    display:flex;
+    gap:10px;
+    align-items:flex-end;
+    animation: rise 0.42s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes rise{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .msg.user{ align-self:flex-end; flex-direction:row-reverse; }
+  .msg.bot{ align-self:flex-start; }
+
+  .bubble-avatar{
+    width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    font-size:0.85rem;
+    flex-shrink:0;
+  }
+  .msg.bot .bubble-avatar{ background:var(--rose); color:var(--maroon-deep); }
+  .msg.user .bubble-avatar{ background:var(--maroon); color:var(--rose-soft); font-family:'Poppins',sans-serif; font-weight:600; font-size:0.7rem;}
+
+  .bubble{
+    padding:13px 18px;
+    border-radius:18px;
+    font-size:0.92rem;
+    line-height:1.55;
+  }
+  .msg.bot .bubble{
+    background:var(--rose-soft);
+    color:var(--ink);
+    border-bottom-left-radius:5px;
+  }
+  .msg.user .bubble{
+    background:var(--maroon);
+    color:var(--cream);
+    border-bottom-right-radius:5px;
+  }
+
+  .bubble ul{ margin:8px 0 0 18px; }
+  .bubble a{ color:inherit; text-decoration:underline; }
+
+  .typing{
+    align-self:flex-start;
+    display:flex;
+    gap:6px;
+    padding:15px 20px;
+    background:var(--rose-soft);
+    border-radius:18px;
+    border-bottom-left-radius:5px;
+    margin-left:40px;
+    width:fit-content;
+  }
+  .typing span{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--accent);
+    animation: bounce 1.2s infinite ease-in-out;
+  }
+  .typing span:nth-child(2){ animation-delay:0.15s; }
+  .typing span:nth-child(3){ animation-delay:0.3s; }
+  @keyframes bounce{
+    0%,60%,100%{ transform:translateY(0); opacity:0.5; }
+    30%{ transform:translateY(-5px); opacity:1; }
+  }
+
+  /* ---------- SUGGESTED CHIPS ---------- */
+  .chips-wrap{
+    padding:0 40px 18px;
+  }
+  .chips-label{
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:10px;
+    font-weight:500;
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+  }
+  .chip{
+    background:var(--white);
+    border:1.4px solid var(--accent-light);
+    color:var(--maroon-deep);
+    font-size:0.8rem;
+    padding:8px 16px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:all 0.2s ease;
+    font-family:'Poppins',sans-serif;
+  }
+  .chip:hover{
+    background:var(--maroon);
+    color:var(--cream);
+    border-color:var(--maroon);
+    transform:translateY(-2px);
+  }
+  .chip:focus-visible, .chip-input:focus-visible, .send-btn:focus-visible{
+    outline:2px solid var(--maroon);
+    outline-offset:2px;
+  }
+
+  /* ---------- INPUT BAR ---------- */
+  .input-bar{
+    display:flex;
+    gap:12px;
+    padding:20px 40px 28px;
+    border-top:1px solid var(--line);
+  }
+  .chip-input{
+    flex:1;
+    border:1.4px solid var(--line);
+    border-radius:24px;
+    padding:13px 20px;
+    font-size:0.92rem;
+    font-family:'Poppins', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+  }
+  .chip-input:focus{
+    border-color:var(--accent);
+    outline:none;
+  }
+  .send-btn{
+    background:var(--maroon);
+    color:var(--cream);
+    border:none;
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:transform 0.15s ease, background 0.2s ease;
+    flex-shrink:0;
+  }
+  .send-btn:hover{ background:var(--maroon-deep); transform:scale(1.06); }
+  .send-btn:active{ transform:scale(0.94); }
+
+  /* ---------- SCROLLBAR ---------- */
+  .chat-log::-webkit-scrollbar, .sidebar::-webkit-scrollbar{ width:6px; }
+  .chat-log::-webkit-scrollbar-thumb, .sidebar::-webkit-scrollbar-thumb{
+    background:var(--accent-light); border-radius:10px;
+  }
+
+  /* ---------- MOBILE ---------- */
+  .sidebar-toggle{ display:none; }
+
+  @media (max-width: 820px){
+    .app{ flex-direction:column; height:100vh; }
+    .sidebar{
+      width:100%; min-width:0;
+      max-height:64px;
+      overflow:hidden;
+      padding:14px 20px;
+      flex-direction:row;
+      align-items:center;
+      gap:14px;
+      transition:max-height 0.35s ease, padding 0.35s ease;
+    }
+    .sidebar.expanded{
+      max-height:70vh;
+      overflow-y:auto;
+      flex-direction:column;
+      align-items:stretch;
+      padding:24px 24px 20px;
+    }
+    .monogram{ width:44px; height:44px; font-size:1.1rem; }
+    .sidebar.expanded .monogram{ width:80px; height:80px; font-size:1.7rem; }
+    .name-block h1{ font-size:1rem; }
+    .sidebar .side-section{ display:none; }
+    .sidebar.expanded .side-section{ display:block; }
+    .sidebar-toggle{
+      display:flex;
+      margin-left:auto;
+      background:var(--white);
+      border:1px solid var(--accent-light);
+      border-radius:16px;
+      padding:7px 14px;
+      font-size:0.7rem;
+      color:var(--maroon-deep);
+      cursor:pointer;
+      font-family:'Poppins',sans-serif;
+      letter-spacing:0.05em;
+    }
+    .chat-header{ padding:18px 20px; }
+    .chat-log{ padding:22px 20px; }
+    .chips-wrap{ padding:0 20px 14px; }
+    .input-bar{ padding:14px 20px 20px; }
+    .msg{ max-width:86%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar-toggle" id="sidebarToggle">Profile ▾</button>
+    <div class="monogram">Bas</div>
+    <div class="name-block">
+      <h1>Basema Alsaeed</h1>
+      <p>Graphic Designer</p>
+    </div>
+
+    <div class="side-section">
+      <h2>Contact</h2>
+      <div class="contact-item"><span class="ic">✉</span> ba.alsaeed@gmail.com</div>
+      <div class="contact-item"><span class="ic">☎</span> 226-260-9762</div>
+      <div class="contact-item"><span class="ic">📍</span> Windsor, ON</div>
+      <div class="contact-item"><span class="ic">🌐</span> basemadesign.com</div>
+    </div>
+
+    <div class="side-section">
+      <h2>Education</h2>
+      <div class="edu-item">
+        <div class="deg">Graphic Design, Advanced Diploma</div>
+        <div class="meta">St. Clair College, Windsor · Sep 2022 – Apr 2025</div>
+      </div>
+      <div class="edu-item">
+        <div class="deg">Bachelor of Educational Arts</div>
+        <div class="meta">University of Bahrain · Sep 2002 – Jan 2007</div>
+      </div>
+    </div>
+
+    <div class="side-section">
+      <h2>Skills</h2>
+      <span class="skill-pill">Photoshop</span>
+      <span class="skill-pill">Illustrator</span>
+      <span class="skill-pill">InDesign</span>
+      <span class="skill-pill">After Effects</span>
+      <span class="skill-pill">Adobe XD</span>
+      <span class="skill-pill">Premiere Pro</span>
+      <span class="skill-pill">Photography</span>
+    </div>
+
+    <div class="side-section">
+      <h2>Key Strengths</h2>
+      <ul class="strength-list">
+        <li>Adaptable in changing environments</li>
+        <li>Creative, practical problem-solver</li>
+        <li>Collaborative team player</li>
+        <li>Brings original ideas to projects</li>
+        <li>Reliable and committed to quality</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- CHAT PANEL -->
+  <main class="chat-panel">
+    <div class="chat-header">
+      <span class="dot"></span>
+      <div>
+        <h2>Ask about Basema</h2>
+        <span>An interactive guide to her work and background</span>
+      </div>
+    </div>
+
+    <div class="chat-log" id="chatLog"></div>
+
+    <div class="chips-wrap" id="chipsWrap">
+      <div class="chips-label">Try asking</div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <form class="input-bar" id="inputForm">
+      <input type="text" class="chip-input" id="userInput" placeholder="Type a question..." autocomplete="off" aria-label="Type your question">
+      <button type="submit" class="send-btn" aria-label="Send message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M3 11L21 3L13 21L11 13L3 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+  </main>
+
+</div>
+
+<script>
+(function(){
+  const chatLog = document.getElementById('chatLog');
+  const chipsEl = document.getElementById('chips');
+  const chipsWrap = document.getElementById('chipsWrap');
+  const form = document.getElementById('inputForm');
+  const input = document.getElementById('userInput');
+  const sidebar = document.getElementById('sidebar');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+
+  sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('expanded');
+    sidebarToggle.textContent = sidebar.classList.contains('expanded') ? 'Profile ▴' : 'Profile ▾';
+  });
+
+  // ---------- RESPONSE LIBRARY ----------
+  const responses = [
+    {
+      keys: ['role','job','position','looking for','apply','interested in'],
+      text: `I'm focused on graphic design roles where I get to shape how a message actually reaches people — whether that's freelance/contract work or an in-house design seat. I like environments where I'm trusted to take a project from a loose idea to a finished, polished piece, since that full-cycle involvement is where I do my best work. I'm equally comfortable leading a project solo or plugging into a team's existing workflow.`
+    },
+    {
+      keys: ['project','portfolio','work','case study','impact','example'],
+      text: `A few things that shaped how I work:<ul>
+        <li><b>Freelance practice (2020–Present):</b> I run my own design practice out of Windsor, handling print and digital work end-to-end — client conversations, concepting, and final delivery.</li>
+        <li><b>Douglas Marketing Group:</b> Supported marketing and promotional design projects, working within brand guidelines under real deadlines.</li>
+        <li><b>Salman Cultural Centre, Ministry of Youth (Bahrain):</b> Organized and led creative workshops, and helped design materials that supported youth engagement programs at scale.</li>
+        <li><b>Ministry of Social Development (Bahrain):</b> Assisted with production and preparation of materials for public campaigns.</li>
+      </ul>Across all of them, the common thread is translating a goal — a client's, an institution's, a program's — into something visual that actually communicates.`
+    },
+    {
+      keys: ['skill','experience','tool','software','adobe','years'],
+      text: `I bring 15 years of practical design experience, working across Photoshop, Illustrator, InDesign, After Effects, Adobe XD, and Premiere Pro, plus photography. I recently completed an Advanced Diploma in Graphic Design at St. Clair College to sharpen that experience with current industry practice, on top of a Bachelor's in Educational Arts from the University of Bahrain — which is actually where a lot of my instinct for clear communication comes from.`
+    },
+    {
+      keys: ['fit','hire','why should','good fit','choose you','strength'],
+      text: `I'd point to how I actually work: I stay adaptable when a project's scope shifts, I look for practical creative solutions rather than the flashiest one, and I care about the people on the other side of a project as much as the deliverable itself. Clients and teams have found me collaborative and reliable — someone who brings original ideas without losing sight of what the project actually needs to succeed.`
+    },
+    {
+      keys: ['education','study','degree','school','college','university'],
+      text: `I hold an Advanced Diploma in Graphic Design from St. Clair College in Windsor (2022–2025), and a Bachelor of Educational Arts from the University of Bahrain (2002–2007). The combination is intentional — the design diploma sharpened my technical craft, while my arts education background shapes how I think about communicating an idea clearly to an audience.`
+    },
+    {
+      keys: ['contact','email','phone','reach','hire me','get in touch','connect'],
+      text: `I'd love to hear from you. You can reach me at ba.alsaeed@gmail.com or 226-260-9762, or see more of my work at basemadesign.com. I'm based in Windsor, Ontario.`
+    },
+    {
+      keys: ['who are you','about you','tell me about yourself','who is basema','background'],
+      text: `I'm Basema Alsaeed, a graphic designer with 15 years of practical experience across print and digital work. I focus on understanding what a project actually needs before I start designing, and I value careful planning and clear communication as much as the visual outcome itself. Feel free to ask about my roles, projects, skills, or how to get in touch.`
+    }
+  ];
+
+  const fallback = `That's a bit outside what I can speak to directly here. For anything specific — rates, availability, or a deeper conversation — the best move is reaching out at ba.alsaeed@gmail.com or 226-260-9762. Is there something about my experience, skills, or projects I can tell you instead?`;
+
+  const suggestions = [
+    "What roles are you looking for?",
+    "Tell me about your key projects",
+    "What are your skills?",
+    "Why should we hire you?",
+    "How can I reach you?"
+  ];
+
+  function findResponse(text){
+    const t = text.toLowerCase();
+    for(const r of responses){
+      if(r.keys.some(k => t.includes(k))) return r.text;
+    }
+    return fallback;
+  }
+
+  function scrollToBottom(){
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function addMessage(text, sender){
+    const msg = document.createElement('div');
+    msg.className = 'msg ' + sender;
+    const avatar = document.createElement('div');
+    avatar.className = 'bubble-avatar';
+    avatar.textContent = sender === 'bot' ? 'Bas' : 'You';
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = text;
+    msg.appendChild(avatar);
+    msg.appendChild(bubble);
+    chatLog.appendChild(msg);
+    scrollToBottom();
+  }
+
+  function showTyping(){
+    const typing = document.createElement('div');
+    typing.className = 'typing';
+    typing.id = 'typingIndicator';
+    typing.innerHTML = '<span></span><span></span><span></span>';
+    chatLog.appendChild(typing);
+    scrollToBottom();
+  }
+
+  function removeTyping(){
+    const t = document.getElementById('typingIndicator');
+    if(t) t.remove();
+  }
+
+  function botReply(userText){
+    showTyping();
+    const delay = 600 + Math.random() * 500;
+    setTimeout(() => {
+      removeTyping();
+      addMessage(findResponse(userText), 'bot');
+    }, delay);
+  }
+
+  function handleUserText(text){
+    if(!text.trim()) return;
+    addMessage(text, 'user');
+    input.value = '';
+    botReply(text);
+  }
+
+  function renderChips(){
+    chipsEl.innerHTML = '';
+    suggestions.forEach(s => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.textContent = s;
+      chip.addEventListener('click', () => handleUserText(s));
+      chipsEl.appendChild(chip);
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleUserText(input.value);
+  });
+
+  // Init
+  renderChips();
+  setTimeout(() => {
+    addMessage(`Hi, I'm here to help you learn about Basema — her experience, projects, and skills as a graphic designer. Ask me anything, or tap a question below to get started.`, 'bot');
+  }, 300);
+
+})();
+</script>
+
+</body>
+</html>
